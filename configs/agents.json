@@ -1,0 +1,43 @@
+{
+  "default_agent": "local-sentinel",
+  "channel_authenticity": {
+    "mode": "off"
+  },
+  "providers": {
+    "openai": {
+      "model": "cortensor-local-tool-sim",
+      "base_url": "http://127.0.0.1:8791/v1",
+      "api_key_env": "LOCAL_SENTINEL_KEY"
+    },
+    "cortensor": {
+      "model": "gpt-oss-20b",
+      "base_url": "http://127.0.0.1:8080/api/v2/completions",
+      "api_key_env": "CORTENSOR_API_KEY"
+    },
+    "openrouter": {
+      "model": "openai/gpt-4.1-mini",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY"
+    }
+  },
+  "agents": {
+    "local-sentinel": {
+      "provider": "openai",
+      "model": "cortensor-local-tool-sim"
+    },
+    "cortensor-portal": {
+      "provider": "openai",
+      "model": "oss-20b",
+      "base_url": "https://api.cortensor.app/v1",
+      "api_key_env": "CORTENSOR_API_KEY"
+    },
+    "cortensor-router": {
+      "provider": "cortensor",
+      "model": "gpt-oss-20b"
+    },
+    "openrouter-fallback": {
+      "provider": "openrouter",
+      "model": "openai/gpt-4.1-mini"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+[project]
+name = "cortensor-repo-sentinel"
+version = "0.1.0"
+description = "Repeatable Release & Security Readiness Triage Agent built on the OpenMinion 0.1 Python SDK for Cortensor Hackathon #5"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+  "openminion>=0.1.24",
+  "fastapi>=0.115.0",
+  "uvicorn>=0.32.0",
+  "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

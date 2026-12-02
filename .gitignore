@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.openminion/
+.openminion-state/
+node_modules/
+
+# Secrets & local handoff (NEVER commit)
+.env
+.env.*
+!.env.example
+.wallets/
+*.key
+*.pem
+*secret*
+HANDOFF.md
+
+# Demo recordings & scratch
+demo/
+*.mp4
+*.webm
+*.log
+.DS_Store
+Thumbs.db
